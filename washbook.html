@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Wash Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(213, 209, 209);
+            margin: 30px;
+        }
+
+        h1 {
+            background-color: rgb(128, 23, 126);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        form,
+        #receipt {
+            background-color: white;
+            padding: 20px;
+            max-width: 360px;
+            box-sizing: border-box;
+        }
+
+        form label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        form input,
+        form select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 12px;
+        }
+
+        button,
+        input[type="submit"] {
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background-color: darkblue;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Doorstep Car and Two-Wheeler Wash</h1>
+    <p>Welcome to our car wash service!</p>
+
+    <h2>Our Services</h2>
+    <ul>
+        <li>Bike Wash</li>
+        <li>Car Wash</li>
+        <li>Interior Cleaning</li>
+        <li>Car Polishing</li>
+    </ul>
+
+    <label for="package">Cleaning package</label>
+    <select id="package">
+        <option value="express">Express Exterior Wash-INR 300</option>
+        <option value="interior">Deep Interior Vacuuming-INR 500</option>
+        <option value="full">Full Body Polish &amp; Wax-INR 800</option>
+    </select>
+
+    <p>Estimated water saved: <strong id="waterSaved">80</strong> L</p>
+
+    <h2>Book Your Wash</h2>
+    <form onsubmit="bookWash(event)">
+        <label for="name">Name:</label>
+        <input id="name" type="text" required>
+
+        <label for="phone">Phone:</label>
+        <input id="phone" type="tel" required>
+
+        <label for="vehicle">Vehicle:</label>
+        <select id="vehicle">
+            <option>Hatchback</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Motorcycle</option>
+            <option>Scooter</option>
+            <option>Bike</option>
+        </select>
+
+        <label for="date">Date:</label>
+        <input id="date" type="date" required>
+
+        <label for="payment">Payment Method:</label>
+        <select id="payment">
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Pay at Shop</option>
+        </select>
+
+        <input type="submit" value="Book Now">
+    </form>
+
+    <div id="receipt" style="display: none;">
+        <h2>Booking Receipt</h2>
+        <p id="rpackage"></p>
+        <p id="rwater"></p>
+        <p id="rname"></p>
+        <p id="rphone"></p>
+        <p id="rvehicle"></p>
+        <p id="rdate"></p>
+        <p id="rprice"></p>
+        <p id="rpayment"></p>
+        <h3>Thank You for Booking!</h3>
+        <button type="button" onclick="window.print()">Print Receipt</button>
+    </div>
+
+    <h2>Contact Us</h2>
+    <p>Phone: 9876543210</p>
+    <p>Address: Phagwara, Punjab</p>
+
+    <footer>
+        <p>Copyright 2026 Shine Car Wash</p>
+    </footer>
+
+    <script>
+        const packages = {
+            express: {
+                name: "Express Exterior Wash",
+                price: 300,
+                water: 80
+            },
+            interior: {
+                name: "Deep Interior Vacuuming",
+                price: 500,
+                water: 100
+            },
+            full: {
+                name: "Full Body Polish & Wax",
+                price: 800,
+                water: 140
+            }
+        };
+
+        const packageSelect = document.getElementById("package");
+
+        function updateWaterSaved() {
+            const selectedPackage = packages[packageSelect.value];
+            document.getElementById("waterSaved").textContent =
+                selectedPackage.water;
+        }
+
+        packageSelect.addEventListener("change", updateWaterSaved);
+
+        function bookWash(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const vehicle = document.getElementById("vehicle").value;
+            const date = document.getElementById("date").value;
+            const payment = document.getElementById("payment").value;
+            const selectedPackage = packages[packageSelect.value];
+
+            document.getElementById("rpackage").textContent =
+                "Package: " + selectedPackage.name;
+            document.getElementById("rwater").textContent =
+                "Estimated water saved: " + selectedPackage.water + " L";
+            document.getElementById("rname").textContent =
+                "Name: " + name;
+            document.getElementById("rphone").textContent =
+                "Phone: " + phone;
+            document.getElementById("rvehicle").textContent =
+                "Vehicle: " + vehicle;
+            document.getElementById("rdate").textContent =
+                "Date: " + date;
+            document.getElementById("rprice").textContent =
+                "Price: ₹" + selectedPackage.price;
+            document.getElementById("rpayment").textContent =
+                "Payment: " + payment;
+
+            document.getElementById("receipt").style.display = "block";
+        }
+
+        updateWaterSaved();
+    </script>
+</body>
+</html>
